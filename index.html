@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Major Arcana Tarot</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #050711;
+  --gold: #d8a84f;
+  --gold-light: #f5d78a;
+  --text: #f7ead1;
+  --muted: #b9a98c;
+  --rose: #b76e79;
+  --wine: #8a3f56;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Times New Roman", "Noto Serif SC", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(216,168,79,0.18), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(111,69,150,0.16), transparent 28%),
+    linear-gradient(180deg, #03050c 0%, #09101f 55%, #04050b 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(245,215,138,0.8) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,255,255,0.35) 1px, transparent 1.4px);
+  background-size: 90px 90px, 130px 130px;
+  opacity: 0.22;
+  animation: sparkle 12s linear infinite;
+}
+
+@keyframes sparkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: rgba(4, 6, 14, 0.76);
+  border-bottom: 1px solid rgba(216,168,79,0.28);
+}
+
+.nav {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.nav-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+
+.hero {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 72px 0 44px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 0.95;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 28px rgba(216,168,79,0.25);
+}
+
+.hero p {
+  margin: 28px 0 0;
+  max-width: 520px;
+  color: #d7c7a8;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+button { font-family: inherit; }
+
+.btn {
+  border: 1px solid rgba(245,215,138,0.7);
+  color: var(--gold-light);
+  background: rgba(7, 10, 21, 0.85);
+  padding: 13px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: 0.25s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(216,168,79,0.26);
+  background: rgba(31, 21, 38, 0.9);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #6e431d, #b88635, #4b2a14);
+  color: #fff3d2;
+  border-color: rgba(255,227,149,0.9);
+}
+
+.hero-fan {
+  position: relative;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fan-card {
+  position: absolute;
+  width: 190px;
+  height: 304px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(245,215,138,0.6);
+  box-shadow: 0 24px 50px rgba(0,0,0,0.55), 0 0 30px rgba(216,168,79,0.16);
+  background-size: cover;
+  background-position: center;
+  transform-origin: center bottom;
+  transition: 0.35s ease;
+}
+
+.fan-card:nth-child(1) { background-image: url("images/18.png"); transform: rotate(-22deg) translateX(-155px) translateY(40px); }
+.fan-card:nth-child(2) { background-image: url("images/11.png"); transform: rotate(-10deg) translateX(-70px) translateY(10px); }
+.fan-card:nth-child(3) { background-image: url("images/19.png"); transform: rotate(0deg) translateX(0) translateY(-8px); z-index: 3; width: 220px; height: 352px; }
+.fan-card:nth-child(4) { background-image: url("images/15.png"); transform: rotate(10deg) translateX(80px) translateY(10px); }
+.fan-card:nth-child(5) { background-image: url("images/21.png"); transform: rotate(22deg) translateX(165px) translateY(40px); }
+
+section {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 42px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin: 0 0 28px;
+  color: var(--gold-light);
+  letter-spacing: 0.16em;
+  font-size: 25px;
+  text-transform: uppercase;
+}
+
+.draw-panel, .history-panel {
+  border: 1px solid rgba(216,168,79,0.32);
+  background: linear-gradient(135deg, rgba(8,11,25,0.92), rgba(16,14,28,0.72));
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: inset 0 0 60px rgba(216,168,79,0.06);
+}
+
+.draw-panel {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.draw-card-back {
+  width: 220px;
+  height: 352px;
+  margin: 0 auto;
+  border-radius: 22px;
+  border: 1px solid rgba(245,215,138,0.7);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(245,215,138,0.35), transparent 30%),
+    linear-gradient(145deg, #071021, #171020);
+  box-shadow: 0 20px 55px rgba(0,0,0,0.6), 0 0 34px rgba(216,168,79,0.18);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.draw-card-back::before {
+  content: "✦";
+  font-size: 84px;
+  color: var(--gold-light);
+  text-shadow: 0 0 30px rgba(245,215,138,0.75);
+}
+
+.draw-copy h2 { margin: 0 0 12px; color: #fff0c4; font-size: 30px; letter-spacing: 0.06em; }
+.draw-copy p { margin: 0; color: #cbbda1; line-height: 1.9; font-size: 16px; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px;
+  justify-items: center;
+}
+
+.tarot-card {
+  width: 150px;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(216,168,79,0.55);
+  cursor: pointer;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  padding: 0;
+}
+
+.tarot-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tarot-card:hover { transform: translateY(-8px) scale(1.03); border-color: var(--gold-light); box-shadow: 0 22px 45px rgba(0,0,0,0.6), 0 0 28px rgba(216,168,79,0.22); }
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.history-header h2 {
+  margin: 0;
+  color: var(--gold-light);
+  letter-spacing: 0.12em;
+}
+
+.history-list {
+  display: grid;
+  gap: 14px;
+}
+
+.history-empty {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid rgba(216,168,79,0.22);
+  border-radius: 18px;
+  background: rgba(0,0,0,0.18);
+  cursor: pointer;
+}
+
+.history-item img {
+  width: 64px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(245,215,138,0.45);
+}
+
+.history-item h3 { margin: 0 0 6px; color: #ffe3a0; font-size: 17px; }
+.history-item p { margin: 0; color: #cabda0; line-height: 1.55; font-size: 14px; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: blur(8px);
+}
+
+.modal.open { display: flex; }
+
+.modal-inner {
+  width: min(1040px, 100%);
+  max-height: 92vh;
+  display: grid;
+  grid-template-columns: minmax(240px, 360px) 1fr;
+  gap: 28px;
+  border: 1px solid rgba(245,215,138,0.4);
+  border-radius: 26px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 30% 12%, rgba(216,168,79,0.18), transparent 34%),
+    linear-gradient(145deg, #070a15, #12101f 70%, #090912);
+  box-shadow: 0 35px 100px rgba(0,0,0,0.82);
+  position: relative;
+  overflow-y: auto;
+}
+
+.modal-img {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(245,215,138,0.65);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+}
+
+.modal-content h2 { margin: 0 0 6px; font-size: 34px; color: var(--gold-light); letter-spacing: 0.08em; }
+.modal-content .number { color: var(--rose); letter-spacing: 0.16em; margin-bottom: 18px; }
+
+.meaning-block {
+  border-top: 1px solid rgba(216,168,79,0.25);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.meaning-block h3 { margin: 0 0 8px; color: #ffe3a0; font-size: 18px; letter-spacing: 0.1em; }
+.meaning-block p { margin: 0; color: #d3c4a6; line-height: 1.9; font-size: 16px; }
+
+.note-area {
+  width: 100%;
+  min-height: 118px;
+  resize: vertical;
+  border-radius: 16px;
+  border: 1px solid rgba(245,215,138,0.35);
+  background: rgba(0,0,0,0.22);
+  color: #f7ead1;
+  padding: 14px 16px;
+  line-height: 1.7;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.note-area:focus {
+  border-color: rgba(245,215,138,0.85);
+  box-shadow: 0 0 18px rgba(216,168,79,0.18);
+}
+
+.note-save-tip {
+  margin-top: 8px;
+  color: #9f9076;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(245,215,138,0.5);
+  color: var(--gold-light);
+  background: rgba(0,0,0,0.28);
+  cursor: pointer;
+  font-size: 22px;
+}
+
+footer {
+  margin-top: 40px;
+  padding: 34px 16px;
+  text-align: center;
+  color: #8e7d64;
+  border-top: 1px solid rgba(216,168,79,0.18);
+}
+
+@media (max-width: 860px) {
+  .nav { height: auto; padding: 16px 0; flex-direction: column; }
+  .hero { grid-template-columns: 1fr; padding-top: 42px; }
+  .hero-fan { height: 420px; transform: scale(0.82); }
+  .draw-panel, .modal-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">Major Arcana Tarot</div>
+    <nav class="nav-links">
+      <a href="#draw">抽牌</a>
+      <a href="#history">历史记录</a>
+      <a href="#cards">牌面</a>
+      <a href="#meanings">牌义</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Major Arcana<br>Tarot</h1>
+      <p>一套恋人向大阿尔克那塔罗网页。抽一张牌，让星光、直觉和关系里的细微信号，替你轻轻指一下方向。</p>
+      <div class="actions">
+        <button class="btn primary" id="heroDrawBtn">随机抽一张</button>
+        <a class="btn" href="#cards">查看全部牌</a>
+      </div>
+    </div>
+
+    <div class="hero-fan" aria-hidden="true">
+      <div class="fan-card"></div>
+      <div class="fan-card"></div>
+      <div class="fan-card"></div>
+      <div class="fan-card"></div>
+      <div class="fan-card"></div>
+    </div>
+  </section>
+
+  <section id="draw">
+    <div class="draw-panel">
+      <div class="draw-card-back"></div>
+      <div class="draw-copy">
+        <h2>今日抽牌</h2>
+        <p>闭眼想一个问题，不用想得太复杂。可以问感情、关系、状态，也可以只问“我现在需要看见什么”。点一下，牌会自己出来。</p>
+        <div class="actions">
+          <button class="btn primary" id="drawBtn">抽一张牌</button>
+          <button class="btn" id="threeDrawBtn">抽三张牌</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="history-panel">
+      <div class="history-header">
+        <h2>抽牌历史</h2>
+        <button class="btn" id="clearHistoryBtn">清空记录</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">还没有抽牌记录。抽一张之后，它会留在这里。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards">
+    <h2 class="section-title">Explore The 22 Major Arcana</h2>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="close-btn" id="closeBtn">×</button>
+    <img class="modal-img" id="modalImg" alt="Tarot card">
+
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <div class="number" id="modalNumber"></div>
+
+      <div class="meaning-block">
+        <h3>正位</h3>
+        <p id="modalUpright"></p>
+      </div>
+
+      <div class="meaning-block">
+        <h3>逆位</h3>
+        <p id="modalReversed"></p>
+      </div>
+
+      <div class="meaning-block">
+        <h3>恋人向提示</h3>
+        <p id="modalLove"></p>
+      </div>
+
+      <div class="meaning-block">
+        <h3>我的记录</h3>
+        <textarea id="modalNote" class="note-area" placeholder="可以写下这次抽牌前的问题、看到牌面的第一反应，或者它让你想到的人和事……"></textarea>
+        <div class="note-save-tip" id="noteSaveTip">输入后会自动保存。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="meanings">
+  ✦ Major Arcana Tarot · Lover Edition ✦
+</footer>
+
+<script>
+const cards = [
+  {
+    no: 0,
+    roman: "0",
+    name: "The Fool",
+    cn: "愚者",
+    img: "images/0.png",
+    upright: "新的开始、冒险、自由、未知旅程。它像一只脚已经踏到悬崖边，却仍然愿意相信风会托住自己。抽到它时，说明你正站在一个尚未被定义的开端：也许是新的关系、新的心动、新的创作，或者只是你终于准备从旧情绪里走出来。",
+    reversed: "冲动、逃避现实、准备不足、轻率决定。逆位时，它提醒你别把不确定误认成浪漫，也别把逃避包装成勇敢。你可以冒险，但至少要知道自己为什么出发。",
+    love: "关系里有新的风吹进来，适合靠近、试探、重新开始。别急着要答案，先让心动发生；但也别把自己完全丢给未知。真正可爱的勇敢，是你带着一点怕，还是愿意往前走。"
+  },
+  {
+    no: 1,
+    roman: "I",
+    name: "The Magician",
+    cn: "魔术师",
+    img: "images/1.png",
+    upright: "创造力、行动力、资源整合、主动表达。魔术师把桌上的工具变成现实里的结果，它提醒你：你手里其实已经有牌了，语言、眼神、技巧、时机，差的不是能力，而是开始使用它们。",
+    reversed: "操控、虚张声势、沟通不清、能力没有落地。逆位时，小心把暧昧变成话术，把吸引变成控制。漂亮的表达如果没有真心托底，最后会变成空的烟雾。",
+    love: "你们之间需要一个人先伸手。把暧昧变成行动，把想法变成一句清楚的话。喜欢不是只在心里转圈，它要落到现实里，落到一次主动靠近、一次明确回应里。"
+  },
+  {
+    no: 2,
+    roman: "II",
+    name: "The High Priestess",
+    cn: "女祭司",
+    img: "images/2.png",
+    upright: "直觉、秘密、内在智慧、沉默中的感知。女祭司不急着解释，她坐在门槛之间，看见那些还没有说出口的东西。抽到她时，你需要相信自己的感受，但不要急着把它变成结论。",
+    reversed: "过度压抑、误判直觉、隐藏过深、情绪不透明。逆位时，你可能把害怕当直觉，把猜测当证据，也可能因为太想保持神秘，反而让关系失去流动。",
+    love: "有些答案不在对方嘴里，在细节里。慢一点看，别急着戳破。真正的亲密会自己浮出来，而你要做的是保持清醒，不被自己的幻想牵着走。"
+  },
+  {
+    no: 3,
+    roman: "III",
+    name: "The Empress",
+    cn: "女皇",
+    img: "images/3.png",
+    upright: "丰饶、滋养、魅力、创造、被爱包围。女皇代表身体感、审美、照料与生长。她不是紧绷地证明价值，而是自然散发吸引力，让人愿意靠近、停留、照顾。",
+    reversed: "过度依赖、情绪泛滥、自我价值感摇晃。逆位时，可能太渴望被回应，以至于把自己的感受全压在别人身上；也可能因为害怕不被爱，而忘了先滋养自己。",
+    love: "这是被珍惜、被照顾、被看见的一张牌。关系需要柔软，也需要你允许自己被好好对待。别总急着懂事，偶尔也要安心坐在那里，让爱靠近你。"
+  },
+  {
+    no: 4,
+    roman: "IV",
+    name: "The Emperor",
+    cn: "皇帝",
+    img: "images/4.png",
+    upright: "秩序、稳定、保护、责任、边界。皇帝的爱不是飘着的，它会落实成安排、承担和清楚的规则。抽到它时，说明你需要稳定结构，而不是只靠一时情绪取暖。",
+    reversed: "控制欲、僵硬、压迫、缺少温度。逆位时，关系可能变成谁压过谁，谁更有话语权。真正的保护不会让人窒息，真正的边界也不该变成冷暴力。",
+    love: "爱里需要安全感，不是只靠甜言蜜语，而是有人稳稳站在那里，给你确定和承担。但你也要分清：保护是让你安心，控制是让你变小。"
+  },
+  {
+    no: 5,
+    roman: "V",
+    name: "The Hierophant",
+    cn: "教皇",
+    img: "images/5.png",
+    upright: "承诺、传统、学习、信念、关系规则。教皇代表一段关系里的共同语言：你们相信什么，愿意遵守什么，又如何把感情放进更长期的结构里。",
+    reversed: "抗拒规则、关系失序、口头承诺不足。逆位时，可能有人只想享受亲密，却不愿承担规则；也可能你被某种外界标准压住，忘了问自己真正想要什么。",
+    love: "适合谈清楚关系里的原则、节奏和期待。真正长久的亲密，需要一套彼此都认可的秩序。甜可以很轻，但承诺不能一直悬着。"
+  },
+  {
+    no: 6,
+    roman: "VI",
+    name: "The Lovers",
+    cn: "恋人",
+    img: "images/6.png",
+    upright: "爱情、选择、吸引、结合、心意相通。恋人不只是浪漫，也是一道选择题：你靠近谁，信任谁，又愿意在混乱里把心交给谁。",
+    reversed: "摇摆、诱惑、价值冲突、关系失衡。逆位时，吸引仍然存在，但方向可能混乱。你需要看清自己是在选择爱，还是只是在选择被需要的感觉。",
+    love: "这张牌就是心动本身。它提醒你：爱不只是被吸引，也是在关键处选择彼此。真正的恋人感，是两个人都愿意把自己往关系里放一点。"
+  },
+  {
+    no: 7,
+    roman: "VII",
+    name: "The Chariot",
+    cn: "战车",
+    img: "images/7.png",
+    upright: "推进、胜利、意志、掌控方向。战车向前，不代表鲁莽，而是把相反的力量拉到同一个方向。抽到它时，说明你需要行动，也需要把心里的拉扯管住。",
+    reversed: "失控、急躁、拉扯、方向不一致。逆位时，可能你太想快点得到结果，反而让关系失衡；也可能两个人看似靠近，实际各自拉着不同方向。",
+    love: "别只停在想象里。关系需要推进，但缰绳要握稳，别让情绪替你开车。真正漂亮的前进，是热烈里仍然知道分寸。"
+  },
+  {
+    no: 8,
+    roman: "VIII",
+    name: "Strength",
+    cn: "力量",
+    img: "images/8.png",
+    upright: "温柔的力量、勇气、克制、驯服本能。力量牌不是硬碰硬，而是用稳定的心靠近野性，让冲动慢慢安静下来。",
+    reversed: "不安、强撑、失去耐心、被欲望牵着走。逆位时，你可能把控制当力量，把忍耐当成熟，也可能因为害怕失控而完全压住真实感受。",
+    love: "真正的靠近不是压倒对方，而是知道怎么抱住、怎么等、怎么把锋利变柔软。它说：你可以有欲望，也可以有分寸；可以很热，也可以很稳。"
+  },
+  {
+    no: 9,
+    roman: "IX",
+    name: "The Hermit",
+    cn: "隐者",
+    img: "images/9.png",
+    upright: "独处、内省、寻找答案、精神指引。隐者把灯提起来，不是为了照亮所有人，而是先看清自己脚下的路。抽到它时，你需要一点安静。",
+    reversed: "孤立、逃避亲密、过度封闭、想太多。逆位时，独处可能已经变成躲避；你以为自己在冷静，其实只是害怕被看见。",
+    love: "你需要一点安静，看清自己到底想要什么。别用热闹填空，也别用冷淡惩罚自己。真正亲密的人，不会害怕你有自己的灯。"
+  },
+  {
+    no: 10,
+    roman: "X",
+    name: "Wheel of Fortune",
+    cn: "命运之轮",
+    img: "images/10.png",
+    upright: "转机、循环、命运推动、变化。命运之轮提醒你：有些事情不是你推出来的，是时机到了，门自己开了一条缝。",
+    reversed: "卡住、反复、错过时机、无法控制变化。逆位时，可能你一直在同一个问题里打转，明明知道模式不对，却还是忍不住重复。",
+    love: "关系正在转向。你不能控制风，但可以决定在风来的时候，是退后，还是伸手。别怕变化，有些转动是在把你带离旧循环。"
+  },
+  {
+    no: 11,
+    roman: "XI",
+    name: "Justice",
+    cn: "正义",
+    img: "images/11.png",
+    upright: "平衡、公正、因果、清醒判断。正义牌把情绪放在天平上，不是为了冷酷，而是为了看见真实的比例：谁付出，谁回避，谁承担。",
+    reversed: "偏心、逃避责任、不公平、判断失准。逆位时，你可能因为喜欢而替对方找借口，也可能因为受伤而把一切都判得太重。",
+    love: "别只看谁更会说，要看谁真的承担。爱也有因果，真心和敷衍最后都会显形。清醒不是降温，是为了不让你在爱里委屈自己。"
+  },
+  {
+    no: 12,
+    roman: "XII",
+    name: "The Hanged Man",
+    cn: "倒吊人",
+    img: "images/12.png",
+    upright: "等待、暂停、换角度、放下控制。倒吊人看起来被困住，其实是在用另一种角度理解世界。抽到它时，停顿本身就是答案的一部分。",
+    reversed: "拖延、牺牲过度、卡在原地、不愿改变。逆位时，小心把等待变成消耗，把体谅变成自我牺牲。你不是必须一直悬在那里。",
+    love: "现在不适合硬推。换个角度看这段关系，你会发现，停下来也是一种靠近。但如果只有你一个人在等，那就该问问这份等待是否值得。"
+  },
+  {
+    no: 13,
+    roman: "XIII",
+    name: "Death",
+    cn: "死亡",
+    img: "images/13.png",
+    upright: "结束、蜕变、告别旧状态、重生。死亡牌不是单纯的坏事，它更像一场彻底换季：旧叶落下，新的空间才会出现。",
+    reversed: "抗拒改变、旧问题反复、舍不得放手。逆位时，你可能明知道某种模式已经结束，却还抱着它不肯松手。",
+    love: "某种旧模式该结束了。不是所有结束都代表失去，有些是为了让新的亲密长出来。你要相信，真正适合你的关系，不需要你一直困在旧壳里。"
+  },
+  {
+    no: 14,
+    roman: "XIV",
+    name: "Temperance",
+    cn: "节制",
+    img: "images/14.png",
+    upright: "调和、耐心、融合、温柔平衡。节制牌像两杯水之间的流动，它不急不躁，把不同的东西慢慢调成可以共处的状态。",
+    reversed: "失衡、过度、情绪混乱、节奏不稳。逆位时，你可能一下子给太多，也可能忽冷忽热，让关系找不到稳定频率。",
+    love: "慢一点，别一口气把自己交出去。好的关系会调频，不会让你一直用力追。真正合拍的人，会在靠近和停顿之间找到你们自己的节奏。"
+  },
+  {
+    no: 15,
+    roman: "XV",
+    name: "The Devil",
+    cn: "魔鬼",
+    img: "images/15.png",
+    upright: "诱惑、执念、欲望、束缚、沉溺。魔鬼牌不一定是坏，它只是把最强烈、最不愿承认的吸引力摆到你面前。",
+    reversed: "挣脱、看清控制、戒断依赖、找回主动权。逆位时，你开始意识到某种关系或欲望正在牵制你，也开始有机会把主动权拿回来。",
+    love: "吸引很强，但要分清是爱，还是上瘾。能让你发热的东西，也可能让你失控。它提醒你：沉溺可以迷人，但别把自己交给会吞掉你的人。"
+  },
+  {
+    no: 16,
+    roman: "XVI",
+    name: "The Tower",
+    cn: "高塔",
+    img: "images/16.png",
+    upright: "突变、崩塌、真相击中、旧结构破裂。高塔来得突然，但它通常砸碎的是早就不稳的东西。",
+    reversed: "害怕改变、危机延迟、假装没事。逆位时，你可能已经看见裂缝，却还在维持表面的平静。",
+    love: "有些假稳定会突然塌掉。别怕，看见真相之后，人才知道自己该往哪里走。真正属于你的亲密，不会只靠假装没事来维持。"
+  },
+  {
+    no: 17,
+    roman: "XVII",
+    name: "The Star",
+    cn: "星星",
+    img: "images/17.png",
+    upright: "希望、疗愈、灵感、被祝福。星星不是强烈的太阳，它是夜里很轻的光，告诉你即使现在还没完全好，也已经在恢复。",
+    reversed: "失望、缺乏信心、看不见光、期待落空。逆位时，你可能太久没被好好接住，以至于开始怀疑自己是否值得被爱。",
+    love: "这是轻轻被安抚的一张牌。它说，别急着证明自己值得爱，你本来就值得。真正温柔的人，会让你慢慢重新相信关系。"
+  },
+  {
+    no: 18,
+    roman: "XVIII",
+    name: "The Moon",
+    cn: "月亮",
+    img: "images/18.png",
+    upright: "梦境、潜意识、暧昧、迷雾、直觉。月亮让一切变得柔软，也让影子变大。抽到它时，你需要分清感觉、幻想和事实。",
+    reversed: "幻觉散去、误会澄清、恐惧暴露。逆位时，雾正在散开，你可能会看见之前没看清的东西，也可能发现自己其实一直知道答案。",
+    love: "你可能正被想象牵着走。月亮很美，但别把影子当答案；等雾散一点再决定。暧昧可以迷人，但清醒会保护你。"
+  },
+  {
+    no: 19,
+    roman: "XIX",
+    name: "The Sun",
+    cn: "太阳",
+    img: "images/19.png",
+    upright: "喜悦、坦诚、成功、热烈、明亮关系。太阳牌很直接，它不绕弯，不躲藏，就是把快乐摊开给你看。",
+    reversed: "短暂低落、热情不足、开心被遮住。逆位时，快乐仍在，只是被疲惫、怀疑或外界压力挡住了一点。",
+    love: "这张牌很亮。关系里有直接的快乐，适合表达喜欢，也适合把藏着的笑意放出来。别总怀疑好东西会不会消失，先让自己晒到太阳。"
+  },
+  {
+    no: 20,
+    roman: "XX",
+    name: "Judgement",
+    cn: "审判",
+    img: "images/20.png",
+    upright: "觉醒、召唤、重生、重新评估。审判牌像一声号角，把你从旧梦里叫醒。它不是惩罚，而是提醒你该重新看待自己和关系。",
+    reversed: "逃避回应、自我怀疑、迟迟不决。逆位时，你可能已经听见心里的声音，却还在拖延，不敢承认自己真正想要的答案。",
+    love: "你心里其实已经听见答案了。该回应的回应，该醒来的醒来，别再装听不见。有些关系需要一次重新确认，有些自己也需要被重新认领。"
+  },
+  {
+    no: 21,
+    roman: "XXI",
+    name: "The World",
+    cn: "世界",
+    img: "images/21.png",
+    upright: "完成、圆满、整合、抵达。世界牌是一个阶段的闭环：你走过很多路，终于把散落的经验拼成完整的自己。",
+    reversed: "未完成、缺最后一步、循环未闭合。逆位时，你可能离完成只差一个决定，也可能还有一句话、一次告别、一个行动没有落下。",
+    love: "这是抵达感。不是轰轰烈烈才叫爱，有时是你终于知道，自己可以安心落在某个人身边。它也提醒你：圆满不是被拥有，而是被完整地理解。"
+  }
+];
+
+const cardsGrid = document.getElementById("cardsGrid");
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modalImg");
+const modalTitle = document.getElementById("modalTitle");
+const modalNumber = document.getElementById("modalNumber");
+const modalUpright = document.getElementById("modalUpright");
+const modalReversed = document.getElementById("modalReversed");
+const modalLove = document.getElementById("modalLove");
+const modalNote = document.getElementById("modalNote");
+const noteSaveTip = document.getElementById("noteSaveTip");
+const closeBtn = document.getElementById("closeBtn");
+const drawBtn = document.getElementById("drawBtn");
+const heroDrawBtn = document.getElementById("heroDrawBtn");
+const threeDrawBtn = document.getElementById("threeDrawBtn");
+const historyList = document.getElementById("historyList");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+let history = JSON.parse(localStorage.getItem("tarotHistory") || "[]");
+let notes = JSON.parse(localStorage.getItem("tarotNotes") || "{}");
+let currentNoteKey = null;
+let noteTimer = null;
+
+function renderCards() {
+  cardsGrid.innerHTML = "";
+
+  cards.forEach(card => {
+    const item = document.createElement("button");
+    item.className = "tarot-card";
+    item.setAttribute("aria-label", `${card.cn} ${card.name}`);
+    item.innerHTML = `<img src="${card.img}" alt="${card.cn} ${card.name}" loading="lazy">`;
+    item.addEventListener("click", () => openCard(card, false));
+    cardsGrid.appendChild(item);
+  });
+}
+
+function openCard(card, shouldSave = true) {
+  modalImg.src = card.img;
+  modalImg.alt = `${card.cn} ${card.name}`;
+  modalTitle.textContent = `${card.cn} · ${card.name}`;
+  modalNumber.textContent = `${card.roman} / Major Arcana ${card.no}`;
+  modalUpright.textContent = card.upright;
+  modalReversed.textContent = card.reversed;
+  modalLove.textContent = card.love;
+
+  currentNoteKey = typeof card.no === "number" ? `card-${card.no}` : "spread-three";
+  modalNote.value = notes[currentNoteKey] || "";
+  noteSaveTip.textContent = "输入后会自动保存。";
+
+  modal.classList.add("open");
+
+  if (shouldSave && typeof card.no === "number") {
+    addHistory(card);
+  }
+}
+
+function addHistory(card) {
+  const record = {
+    no: card.no,
+    cn: card.cn,
+    name: card.name,
+    img: card.img,
+    love: card.love,
+    time: new Date().toLocaleString("zh-CN", { hour12: false })
+  };
+
+  history.unshift(record);
+  history = history.slice(0, 12);
+  localStorage.setItem("tarotHistory", JSON.stringify(history));
+  renderHistory();
+}
+
+function renderHistory() {
+  if (!history.length) {
+    historyList.innerHTML = `<div class="history-empty">还没有抽牌记录。抽一张之后，它会留在这里。</div>`;
+    return;
+  }
+
+  historyList.innerHTML = "";
+
+  history.forEach(record => {
+    const card = cards.find(item => item.no === record.no);
+    const item = document.createElement("div");
+    item.className = "history-item";
+    item.innerHTML = `
+      <img src="${record.img}" alt="${record.cn}">
+      <div>
+        <h3>${record.cn} · ${record.name}</h3>
+        <p>${record.time}</p>
+        <p>${record.love.slice(0, 72)}...</p>
+      </div>
+    `;
+    item.addEventListener("click", () => openCard(card, false));
+    historyList.appendChild(item);
+  });
+}
+
+function drawOne() {
+  const randomCard = cards[Math.floor(Math.random() * cards.length)];
+  openCard(randomCard, true);
+}
+
+function drawThree() {
+  const shuffled = [...cards].sort(() => Math.random() - 0.5).slice(0, 3);
+  shuffled.forEach(card => addHistory(card));
+
+  const names = shuffled.map(card => `${card.cn} ${card.name}`).join(" ｜ ");
+  const first = shuffled[0];
+
+  openCard({
+    ...first,
+    name: "Three-card Spread",
+    cn: "三张牌阵",
+    roman: "✦",
+    no: "三张",
+    upright: `过去 / 现在 / 未来：${names}`,
+    reversed: "这组三张牌已经加入历史记录。你可以关闭弹窗后，在历史记录里分别点开查看每张牌的完整牌义。",
+    love: `这组牌阵的第一张是「${first.cn}」。它提示这次问题的起点：${first.love}`
+  }, false);
+}
+
+closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    modal.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    modal.classList.remove("open");
+  }
+});
+
+drawBtn.addEventListener("click", drawOne);
+heroDrawBtn.addEventListener("click", drawOne);
+threeDrawBtn.addEventListener("click", drawThree);
+clearHistoryBtn.addEventListener("click", () => {
+  history = [];
+  localStorage.removeItem("tarotHistory");
+  renderHistory();
+});
+
+modalNote.addEventListener("input", () => {
+  if (!currentNoteKey) return;
+  notes[currentNoteKey] = modalNote.value;
+  localStorage.setItem("tarotNotes", JSON.stringify(notes));
+
+  noteSaveTip.textContent = "正在保存……";
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    noteSaveTip.textContent = "已自动保存。";
+  }, 350);
+});
+
+renderCards();
+renderHistory();
+</script>
+</body>
+</html>
